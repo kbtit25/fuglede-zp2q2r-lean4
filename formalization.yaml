@@ -8,9 +8,15 @@ project:
 sources:
   - title: "Fuglede's conjecture in the cyclic group of order P²Q²R, version 2 manuscript"
     authors: ["鼠田源五郎"]
-    type: "original-proof"
+    type: "manuscript"
     relationship: "formalizes"
     note: "The formal proof uses real finite cyclic subsets and shares the statement and principal reductions of the accompanying English paper."
+  - title: "Unconditional Resolution of Fuglede's Conjecture on Z_(P²Q²R) for All Distinct Primes and All Orderings"
+    authors: ["Hao Long"]
+    id: "https://hexagonmath.org/2612.00680v1"
+    type: "paper"
+    relationship: "background"
+    note: "The previous public version gives context for the same mathematical statement. This repository verifies the exact headline theorem."
   - title: "Spectral sets in Z_(p²qr) tile"
     authors: ["Gábor Somlai"]
     id: "https://arxiv.org/abs/1907.04398v3"
