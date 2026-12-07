@@ -2,7 +2,6 @@ module
 
 public import Mathlib
 
-
 @[expose] public section
 
 open scoped Pointwise
@@ -161,10 +160,10 @@ theorem hilton_milner_dichotomy {α β γ : Type*} {A : Set (α × β × γ)}
       · exact (hx1 h.symm).elim
       · exact (h1y h.symm).elim
       · exact h
-    · push_neg at h1y
+    · push Not at h1y
       by_cases h1z : z₁ ≠ z₀
       · exact ⟨(x₀, y₀, z₀), h0, (x₁, y₁, z₁), h1, Or.inr (Or.inl ⟨Ne.symm hx1, h1y.symm, h1z.symm⟩)⟩
-      · push_neg at h1z
+      · push Not at h1z
         by_cases h2x : x₂ ≠ x₀
         · refine ⟨(x₀, y₀, z₀), h0, (x₂, y₂, z₂), h2, Or.inr (Or.inr ⟨h2x.symm, Ne.symm hy2, ?_⟩)⟩
           have ha := hagree _ h0 _ h2; dsimp at ha
@@ -172,7 +171,7 @@ theorem hilton_milner_dichotomy {α β γ : Type*} {A : Set (α × β × γ)}
           · exact (h2x h.symm).elim
           · exact (hy2 h.symm).elim
           · exact h
-        · push_neg at h2x
+        · push Not at h2x
           refine ⟨(x₁, y₁, z₁), h1, (x₂, y₂, z₂), h2, Or.inr (Or.inr ⟨?_, ?_, ?_⟩)⟩
           · dsimp; rw [h2x]; exact hx1
           · dsimp; rw [h1y]; exact Ne.symm hy2
@@ -269,7 +268,7 @@ theorem cross_compat_not_row_has_col_diff {t : ℕ} {β γ : Type*}
   have h0 : (⟨0, by omega⟩ : Fin t) ≠ ⟨1, by omega⟩ := by simp
   rcases hne ⟨0, by omega⟩ with ⟨u₀, hu₀⟩
   have hex : ∃ i, ∃ u ∈ S i, u.1 ≠ u₀.1 := by
-    by_contra h; push_neg at h; exact hnotrow ⟨u₀.1, h⟩
+    by_contra h; push Not at h; exact hnotrow ⟨u₀.1, h⟩
   rcases hex with ⟨i₁, u₁, hu₁, hw⟩
   by_cases hi : i₁ = ⟨0, by omega⟩
   · subst hi
@@ -454,7 +453,7 @@ theorem cross_compatibility_classification {t : ℕ} {β γ : Type*}
         constructor
         · exact hsub j hj₁ v
         · rintro (rfl | rfl); exact h12_mem.1; exact h12_mem.2
-  · push_neg at hdiag
+  · push Not at hdiag
     by_cases hrow2 : ∃ j₀ : Fin t, ∃ u₁ ∈ S j₀, ∃ u₂ ∈ S j₀, u₁.1 = u₂.1 ∧ u₁.2 ≠ u₂.2
     · rcases hrow2 with ⟨j₀, ⟨w₀, z₁⟩, hu₁, ⟨w₀', z₂⟩, hu₂, hw_eq, hz⟩
       dsimp at hw_eq hz; subst hw_eq
@@ -471,7 +470,7 @@ theorem cross_compatibility_classification {t : ℕ} {β γ : Type*}
         · rcases hcc j j₀ hjj0 u hu (w₀, z₂) hu₂ with h2 | h2
           · exact h2
           · dsimp at h1 h2; exact (hz (h1.symm.trans h2)).elim
-    · push_neg at hrow2
+    · push Not at hrow2
       by_cases hcol2 : ∃ j₀ : Fin t, ∃ u₁ ∈ S j₀, ∃ u₂ ∈ S j₀, u₁.1 ≠ u₂.1 ∧ u₁.2 = u₂.2
       · rcases hcol2 with ⟨j₀, ⟨w₁, z₀⟩, hu₁, ⟨w₂, z₀'⟩, hu₂, hw, hz_eq⟩
         dsimp at hw hz_eq; subst hz_eq
@@ -487,7 +486,7 @@ theorem cross_compatibility_classification {t : ℕ} {β γ : Type*}
             · dsimp at h1 h2; exact (hw (h1.symm.trans h2)).elim
             · exact h2
           · exact h1
-      · push_neg at hcol2
+      · push Not at hcol2
         have hsing_all : ∀ j : Fin t, ∀ u ∈ S j, ∀ v ∈ S j, u = v := by
           intro j ⟨w₁, z₁⟩ hu ⟨w₂, z₂⟩ hv
           by_cases hw : w₁ = w₂
@@ -503,7 +502,7 @@ theorem cross_compatibility_classification {t : ℕ} {β γ : Type*}
         by_cases hw01 : u0.1 = u1.1
         · by_cases hallw : ∀ j, ∀ u ∈ S j, u.1 = u0.1
           · exact Or.inl ⟨u0.1, hallw⟩
-          · push_neg at hallw
+          · push Not at hallw
             rcases hallw with ⟨j₂, u₂, hu₂, hw2⟩
             have hj20 : j₂ ≠ p0 := by rintro rfl; exact hw2 (congrArg Prod.fst (hsing_all p0 u₂ hu₂ u0 hu0))
             have hj21 : j₂ ≠ p1 := by rintro rfl; exact hw2 ((congrArg Prod.fst (hsing_all p1 u₂ hu₂ u1 hu1)).trans hw01.symm)
@@ -617,7 +616,7 @@ theorem pqr_order_cuboid_lemma {α β γ : Type*}
       have h1 := heq x₁ y₁ z₂
       have hb1 := hb y₁
       omega
-  · push_neg at hU
+  · push Not at hU
     by_cases hV : ∃ x₁ z₁, V x₁ z₁ = 1
     · rcases hV with ⟨x₁, z₁, hV1⟩
       right; left; refine ⟨hU, fun y₂ z₂ hW1 => ?_⟩
@@ -628,7 +627,7 @@ theorem pqr_order_cuboid_lemma {α β γ : Type*}
       have h1 := heq x₁ y₂ z₁
       have hc1 := hc z₁
       omega
-    · push_neg at hV
+    · push Not at hV
       exact Or.inl ⟨hU, hV⟩
 
 /-! ### 5. Theorem 3.1: Disjoint-Slice Oscillation Lemma -/
@@ -669,14 +668,14 @@ theorem disjoint_slice_oscillation {α β : Type*} (r : α → ℤ) (c : β → 
       have hA := (hbd x y₀).1; have hB := (hbd x y₁).2; omega
     have hcy : c y = c y₀ ∨ c y = c y₀ + 1 := by
       have hA := (hbd x₀ y).1; have hB := (hbd x₁ y).2; omega
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor <;> intro h <;> rcases hrx with hrx | hrx <;> rcases hcy with hcy | hcy <;> omega
   · intro x y
     have hrx : r x = r x₀ ∨ r x = r x₀ + 1 := by
       have hA := (hbd x y₀).1; have hB := (hbd x y₁).2; omega
     have hcy : c y = c y₀ ∨ c y = c y₀ + 1 := by
       have hA := (hbd x₀ y).1; have hB := (hbd x₁ y).2; omega
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor <;> intro h <;> rcases hrx with hrx | hrx <;> rcases hcy with hcy | hcy <;> omega
 
 /-! ### 6. Theorem 3.4: Rank–Trace Equidistribution & Dual Slice Divisibility -/
@@ -724,7 +723,7 @@ to a `P`-cycle yields two distinct elements with the same `z`-coordinate. -/
 theorem order3_pigeonhole {R P : ℕ} (hRP : R < P) (z : Fin P → Fin R) :
     ∃ i j : Fin P, i ≠ j ∧ z i = z j := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hinj : Function.Injective z := fun i j hij => by
     by_contra hne
     exact h i j hne hij
@@ -776,5 +775,37 @@ theorem absorption_free_card_lift {G : Type*} [AddCommGroup G] [DecidableEq G]
   simp only [Finset.mem_coe, Finset.mem_product] at hp hq
   rcases hAS_direct p.1 hp.1 p.2 hp.2 q.1 hq.1 q.2 hq.2 heq with ⟨h1, h2⟩
   exact Prod.ext h1 h2
+
+/-- A full P-line and a full R-line in disjoint parts cannot share a mod-P
+class if the projection onto their first and third coordinates is injective.
+The arguments supply the full lines and injectivity, not spectrality. -/
+theorem mixed_line_mod_support_ne {X Y Z U : Type*}
+    (DP DR : Set (X × Y × Z)) (residue : X → U)
+    (xP xR : X) (yP yR : Y) (zP : Z)
+    (hP : ∀ x, residue x = residue xP → (x, yP, zP) ∈ DP)
+    (hR : ∀ z, (xR, yR, z) ∈ DR)
+    (hSep : ∀ t, t ∈ DP → t ∉ DR)
+    (hInjection : ∀ x y y' z, (x, y, z) ∈ DP → (x, y', z) ∈ DR → y = y') :
+    residue xR ≠ residue xP := by
+  intro h
+  have hp := hP xR h
+  have hr := hR zP
+  have hy := hInjection xR yP yR zP hp hr
+  subst yR
+  exact hSep (xR, yP, zP) hp hr
+
+/-- The even Order-3 estimate uses containment in a full marginal fiber and
+its cardinality, not injectivity of the projection of the slice. -/
+theorem order3_slice_card_bound {α : Type*} {S X Y : Finset α} {P Q : ℕ}
+    (hPQ : P ≤ Q) (hX : X.card = Q) (hY : Y.card = P)
+    (hContain : S ⊆ X ∨ S ⊆ Y) : S.card ≤ Q := by
+  rcases hContain with hx | hy
+  · calc
+      S.card ≤ X.card := Finset.card_le_card hx
+      _ = Q := hX
+  · calc
+      S.card ≤ Y.card := Finset.card_le_card hy
+      _ = P := hY
+      _ ≤ Q := hPQ
 
 end Fuglede.Zp2q2r

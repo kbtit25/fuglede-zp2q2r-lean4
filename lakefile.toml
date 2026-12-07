@@ -1,20 +1,572 @@
-name = "FugledeZp2q2r"
-version = "0.1.0"
-defaultTargets = ["Fuglede", "Challenge", "Solution"]
+name = "fuglede_p2q2r"
+version = "0.2.0"
+defaultTargets = ["Solution"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.35.0-rc2"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
-name = "Fuglede"
-roots = ["Fuglede.Zp2q2r"]
+name = "BalancedBothTopPure"
+
+[[lean_lib]]
+name = "BalancedBothTopSmallSingleton"
+
+[[lean_lib]]
+name = "BalancedForceQR"
+
+[[lean_lib]]
+name = "BalancedForceQRWeighted"
+
+[[lean_lib]]
+name = "BalancedGridEnumeration"
+
+[[lean_lib]]
+name = "BalancedGridMass"
+
+[[lean_lib]]
+name = "BalancedLowZerosSmallSingleton"
+
+[[lean_lib]]
+name = "BalancedMarginalPeriod"
+
+[[lean_lib]]
+name = "BalancedOddMissingTopClosure"
+
+[[lean_lib]]
+name = "BalancedQRClosure"
+
+[[lean_lib]]
+name = "BalancedQRPeriod"
+
+[[lean_lib]]
+name = "BothFullCharNonzero"
+
+[[lean_lib]]
+name = "BothFullCharProjection"
+
+[[lean_lib]]
+name = "BothFullLowZero"
+
+[[lean_lib]]
+name = "BothFullModes"
+
+[[lean_lib]]
+name = "BothFullPeriodicClosure"
+
+[[lean_lib]]
+name = "BothFullSingletonClosure"
+
+[[lean_lib]]
+name = "BothTopClosed"
+
+[[lean_lib]]
+name = "BothTopLowSignatures"
+
+[[lean_lib]]
+name = "BoundedTwoSquareMixedInterface"
+
+[[lean_lib]]
+name = "BoundedTwoSquareNecessity"
+
+[[lean_lib]]
+name = "BoundedTwoSquareReduction"
 
 [[lean_lib]]
 name = "Challenge"
-roots = ["Challenge"]
+
+[[lean_lib]]
+name = "CofactorPrimeTiling"
+
+[[lean_lib]]
+name = "ComplementCriterion"
+
+[[lean_lib]]
+name = "ConditionalFullAssembly"
+
+[[lean_lib]]
+name = "CosetSpectralDescent"
+
+[[lean_lib]]
+name = "CosetTilingBoth"
+
+[[lean_lib]]
+name = "CrossCompletion"
+
+[[lean_lib]]
+name = "CrossFiberMass"
+
+[[lean_lib]]
+name = "CycleArrays"
+
+[[lean_lib]]
+name = "CyclicDigits"
+
+[[lean_lib]]
+name = "CyclotomicMask"
+
+[[lean_lib]]
+name = "DivisibilityGridObstruction"
+
+[[lean_lib]]
+name = "EvenBothSingletonZero"
+
+[[lean_lib]]
+name = "EvenCrossedMixed"
+
+[[lean_lib]]
+name = "EvenCrossedTile"
+
+[[lean_lib]]
+name = "EvenDivisor"
+
+[[lean_lib]]
+name = "EvenSquaredBalanced"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedBoardSliceParity"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedBothTopCrossed"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedBothTopDispatch"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedBothTopOneSingleton"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedCap"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedClosure"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedDispatch"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedFinish"
+
+[[lean_lib]]
+name = "EvenSquaredBalancedTwoBoardParity"
+
+[[lean_lib]]
+name = "EvenSquaredCheckerboard"
+
+[[lean_lib]]
+name = "EvenSquaredForwardDispatch"
+
+[[lean_lib]]
+name = "EvenSquaredForwardSize"
+
+[[lean_lib]]
+name = "EvenSquaredLargestSingletonCenter"
+
+[[lean_lib]]
+name = "EvenSquaredLoneTopRoutes"
+
+[[lean_lib]]
+name = "EvenSquaredLoneTopSmallSingleton"
+
+[[lean_lib]]
+name = "EvenSquaredOddBalancedClosure"
+
+[[lean_lib]]
+name = "EvenSquaredOddBalancedComplete"
+
+[[lean_lib]]
+name = "EvenSquaredOddBalancedRouter"
+
+[[lean_lib]]
+name = "EvenSquaredOddLoneTopNoRLine"
+
+[[lean_lib]]
+name = "EvenSquaredOddNondivisorBothTop"
+
+[[lean_lib]]
+name = "EvenSquaredOddRPeriodicComplement"
+
+[[lean_lib]]
+name = "FourierBasics"
+
+[[lean_lib]]
+name = "GridRigidity"
+
+[[lean_lib]]
+name = "LargeNondivisorDispatch"
+
+[[lean_lib]]
+name = "LargeNondivisorInterface"
+
+[[lean_lib]]
+name = "LiangBridge"
+
+[[lean_lib]]
+name = "LoneTopActualLines"
+
+[[lean_lib]]
+name = "LoneTopCenter"
+
+[[lean_lib]]
+name = "LoneTopLargeMissingPrime"
+
+[[lean_lib]]
+name = "LoneTopLargePacking"
+
+[[lean_lib]]
+name = "LoneTopMissingBlock"
+
+[[lean_lib]]
+name = "LoneTopPeriodicClosure"
+
+[[lean_lib]]
+name = "LoneTopTetraPeriodic"
+
+[[lean_lib]]
+name = "LowDigitTiling"
+
+[[lean_lib]]
+name = "LowPlaneClosure"
+
+[[lean_lib]]
+name = "LowerOneSquareThreePrimesComplements"
+
+[[lean_lib]]
+name = "LowerPrimeSquareSingleton"
+
+[[lean_lib]]
+name = "LowerTwoSquaresCanonicalComplement"
+
+[[lean_lib]]
+name = "LowerTwoSquaresCommonSpectrumSignature"
+
+[[lean_lib]]
+name = "LowerTwoSquaresPartnersCommonSpectrum"
+
+[[lean_lib]]
+name = "MainStatement"
+
+[[lean_lib]]
+name = "MalikiosisTwoSquaresForward"
+
+[[lean_lib]]
+name = "MalikiosisTwoSquaresGeometry"
+
+[[lean_lib]]
+name = "MalikiosisTwoSquaresSaturation"
+
+[[lean_lib]]
+name = "OddAllForward"
+
+[[lean_lib]]
+name = "OddBalancedBothTopOneSingleton"
+
+[[lean_lib]]
+name = "OddBalancedBothTopOneSingletonDoubleNonzero"
+
+[[lean_lib]]
+name = "OddBalancedBothTopOneSingletonDoubleZero"
+
+[[lean_lib]]
+name = "OddBalancedCrossed"
+
+[[lean_lib]]
+name = "OddBalancedCrossedLargeClosure"
+
+[[lean_lib]]
+name = "OddBalancedCrossedLargeSingleton"
+
+[[lean_lib]]
+name = "OddBalancedCrossedTiles"
+
+[[lean_lib]]
+name = "OddBalancedLargestSingletonZeroSide"
+
+[[lean_lib]]
+name = "OddBalancedSameLow"
+
+[[lean_lib]]
+name = "OddBalancedSmallSingletonLoneTop"
+
+[[lean_lib]]
+name = "OddCoordinatesDispatch"
+
+[[lean_lib]]
+name = "OddLargeNondivisorClosure"
+
+[[lean_lib]]
+name = "OddLargestSingletonForwardDispatch"
+
+[[lean_lib]]
+name = "OddLargestSingletonLoneTop"
+
+[[lean_lib]]
+name = "OddLargestSingletonLoneTopNonzero"
+
+[[lean_lib]]
+name = "OddPrimeSizeComplement"
+
+[[lean_lib]]
+name = "OddPrimeSizeModTwo"
+
+[[lean_lib]]
+name = "OddPrimeSizePair"
+
+[[lean_lib]]
+name = "OddSingletonActualSplit"
+
+[[lean_lib]]
+name = "OddSingletonBalancedTrace"
+
+[[lean_lib]]
+name = "OddSingletonCellMass"
+
+[[lean_lib]]
+name = "OddSingletonJointLineHomogeneity"
+
+[[lean_lib]]
+name = "OddSingletonRadicalDispatch"
+
+[[lean_lib]]
+name = "OddSmallSingletonForward"
+
+[[lean_lib]]
+name = "OddSmallSingletonForwardDispatch"
+
+[[lean_lib]]
+name = "OddSquaredFoldedPair"
+
+[[lean_lib]]
+name = "OddSquaredGramAssembly"
+
+[[lean_lib]]
+name = "OddSquaredProjection"
+
+[[lean_lib]]
+name = "PeriodicModeBridge"
+
+[[lean_lib]]
+name = "PeriodicSlices"
+
+[[lean_lib]]
+name = "PrimaryAllocation"
+
+[[lean_lib]]
+name = "PrimeBaseCase"
+
+[[lean_lib]]
+name = "PrimeEquidistribution"
+
+[[lean_lib]]
+name = "PrimeProjection"
+
+[[lean_lib]]
+name = "PrimeSquareFiberBound"
+
+[[lean_lib]]
+name = "ProjectionLift"
+
+[[lean_lib]]
+name = "ProperSubmodulusNecessity"
+
+[[lean_lib]]
+name = "ProperTwoSquareClosureAssembly"
+
+[[lean_lib]]
+name = "RadialGridCardinality"
+
+[[lean_lib]]
+name = "ReverseCommonSpectrumBridge"
+
+[[lean_lib]]
+name = "SingletonPeriodicModes"
+
+[[lean_lib]]
+name = "SingletonTwoAPI"
+
+[[lean_lib]]
+name = "SingletonTwoActualBranch"
+
+[[lean_lib]]
+name = "SingletonTwoBalancedDoubleNonzero"
+
+[[lean_lib]]
+name = "SingletonTwoBothPrimitiveAndDoubleZeroSplit"
+
+[[lean_lib]]
+name = "SingletonTwoCellMass"
+
+[[lean_lib]]
+name = "SingletonTwoCoprimeBranch"
+
+[[lean_lib]]
+name = "SingletonTwoCoprimeClosure"
+
+[[lean_lib]]
+name = "SingletonTwoCoprimeDispatch"
+
+[[lean_lib]]
+name = "SingletonTwoCoprimeOneMode"
+
+[[lean_lib]]
+name = "SingletonTwoEvenBalancedAllLows"
+
+[[lean_lib]]
+name = "SingletonTwoEvenBalancedBothTwoZero"
+
+[[lean_lib]]
+name = "SingletonTwoEvenBalancedDoubleInput"
+
+[[lean_lib]]
+name = "SingletonTwoEvenCoprime"
+
+[[lean_lib]]
+name = "SingletonTwoEvenDoubleZero"
+
+[[lean_lib]]
+name = "SingletonTwoEvenMixedRank"
+
+[[lean_lib]]
+name = "SingletonTwoEvenOneModeFinal"
+
+[[lean_lib]]
+name = "SingletonTwoEvenOneModeRouter"
+
+[[lean_lib]]
+name = "SingletonTwoForward"
+
+[[lean_lib]]
+name = "SingletonTwoLocalLines"
+
+[[lean_lib]]
+name = "SingletonTwoOddCheckerboard"
+
+[[lean_lib]]
+name = "SingletonTwoOddFinal"
+
+[[lean_lib]]
+name = "SingletonTwoOddSizes"
+
+[[lean_lib]]
+name = "SingletonTwoOnlyDoubleTwoZero"
+
+[[lean_lib]]
+name = "SingletonTwoPartSizes"
+
+[[lean_lib]]
+name = "SingletonTwoPeriodOwnMode"
+
+[[lean_lib]]
+name = "SingletonTwoPeriodicSplit"
+
+[[lean_lib]]
+name = "SingletonTwoPrimePeriodic"
+
+[[lean_lib]]
+name = "SingletonTwoRankArithmetic"
+
+[[lean_lib]]
+name = "SingletonTwoSingleSquareMixed"
+
+[[lean_lib]]
+name = "SingletonTwoSingleSquarePeriod"
+
+[[lean_lib]]
+name = "SingletonTwoSingleSquareRouter"
+
+[[lean_lib]]
+name = "SingletonTwoSingleSquareTrace"
+
+[[lean_lib]]
+name = "SingletonTwoSplitCellCap"
+
+[[lean_lib]]
+name = "SingletonTwoSplitObstruction"
+
+[[lean_lib]]
+name = "SingletonTwoSplitRank"
+
+[[lean_lib]]
+name = "SingletonTwoTopNonzeroPlane"
+
+[[lean_lib]]
+name = "SingletonTwoTopNonzeroPlaneEven"
+
+[[lean_lib]]
+name = "SingletonTwoUniformLowGrid"
+
+[[lean_lib]]
+name = "SmallCardinalities"
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+
+[[lean_lib]]
+name = "SomlaiOneSquareEvenFinal"
+
+[[lean_lib]]
+name = "SomlaiOneSquareEvenGeometry"
+
+[[lean_lib]]
+name = "SomlaiOneSquareReduction"
+
+[[lean_lib]]
+name = "SpectralCellRectangles"
+
+[[lean_lib]]
+name = "SpectralDuality"
+
+[[lean_lib]]
+name = "SpectralWeight"
+
+[[lean_lib]]
+name = "SpectrumDigits"
+
+[[lean_lib]]
+name = "SubgroupMixedModes"
+
+[[lean_lib]]
+name = "SwappedPrimeCoordinates"
+
+[[lean_lib]]
+name = "TetraPeriodic"
+
+[[lean_lib]]
+name = "TilingDilation"
+
+[[lean_lib]]
+name = "TilingModes"
+
+[[lean_lib]]
+name = "TilingSubgroup"
+
+[[lean_lib]]
+name = "TopCellCoverage"
+
+[[lean_lib]]
+name = "TopMixedOrder"
+
+[[lean_lib]]
+name = "TopOrderGeometry"
+
+[[lean_lib]]
+name = "TopOrderReduction"
+
+[[lean_lib]]
+name = "TwoPrimeVanishing"
+
+[[lean_lib]]
+name = "UniqueFiberForcesLowMode"
+
+[[lean_lib]]
+name = "VerifiedSomlaiAssembly"
+
+[[lean_lib]]
+name = "WeakTiling"
+
+[[lean_lib]]
+name = "Fuglede.Zp2q2r"
+
+[[lean_lib]]
+name = "FugledeAudit"

@@ -1,16 +1,7 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": [
-    "Fuglede.Zp2q2r.Challenge.absorption_free_tiling_descent",
-    "Fuglede.Zp2q2r.Challenge.absorption_free_card_lift",
-    "Fuglede.Zp2q2r.Challenge.disjoint_slice_oscillation",
-    "Fuglede.Zp2q2r.Challenge.pqr_order_cuboid_lemma",
-    "Fuglede.Zp2q2r.Challenge.fiber_cap_p_q2",
-    "Fuglede.Zp2q2r.Challenge.order3_pigeonhole",
-    "Fuglede.Zp2q2r.Challenge.prop51_regime3_complete"
-  ],
+  "theorem_names": ["FugledeP2Q2R.fuglede_p2q2r"],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-  "enable_nanoda": true
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

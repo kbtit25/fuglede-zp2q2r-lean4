@@ -1,120 +1,65 @@
 version: "v0.4"
-
 project:
-  name: "Unconditional Resolution of Fuglede's Conjecture on Z_{P^2 Q^2 R}"
-  description: >-
-    Lean 4 formalization of the structural, spectral-avoidance, and continuous-cone
-    Positivstellensatz engines underlying the unconditional resolution of Fuglede's
-    spectral-set conjecture on Z_{P^2 Q^2 R} for all distinct primes P, Q, R across
-    all three prime orderings.
-  authors:
-    - "Hao Long"
+  name: "Fuglede's conjecture in the cyclic group of order P²Q²R"
+  description: "For every triple of distinct primes and every nonempty subset of the cyclic group of order P²Q²R, spectrality is equivalent to unique translational tiling. Lean proves the exact equivalence, not a surrogate certificate."
+  authors: ["鼠田源五郎"]
+  responsible_maintainers: ["鼠田源五郎"]
   license: "Apache-2.0"
-  responsible_maintainers:
-    - "Hao Long"
-
-classification:
-  arxiv: ["math.CO", "math.CA"]
-  msc2020: ["42A99", "05B45", "11C08", "20K01", "52C22"]
-
 sources:
-  - title: "Unconditional Resolution of Fuglede's Conjecture on Z_{P^2 Q^2 R} for All Distinct Primes and All Orderings"
-    authors:
-      - "Hao Long"
-    id: "hexagon:2612.00680v1"
-    type: "paper"
-    location: "https://hexagonmath.org/2612.00680v1"
+  - title: "Fuglede's conjecture in the cyclic group of order P²Q²R, version 2 manuscript"
+    authors: ["鼠田源五郎"]
+    type: "original-proof"
     relationship: "formalizes"
-    license: "CC-BY-4.0"
-    author_endorsement: "participated"
-  - title: "Complete Verification Bundle on Zenodo"
-    authors:
-      - "Hao Long"
-    id: "10.5281/zenodo.24932500"
-    type: "formalization"
-    location: "https://doi.org/10.5281/zenodo.24932500"
+    note: "The formal proof uses real finite cyclic subsets and shares the statement and principal reductions of the accompanying English paper."
+  - title: "Spectral sets in Z_(p²qr) tile"
+    authors: ["Gábor Somlai"]
+    id: "https://arxiv.org/abs/1907.04398v3"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+  - title: "On the discrete Fuglede and Pompeiu problems"
+    authors: ["Gergely Kiss", "Romanos-Diogenes Malikiosis", "Gábor Somlai", "Máté Vizer"]
+    id: "https://arxiv.org/abs/1807.02844"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+  - title: "On the structure of spectral and tiling subsets of cyclic groups"
+    authors: ["Romanos-Diogenes Malikiosis"]
+    id: "https://doi.org/10.1017/fms.2022.14"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+  - title: "Combinatorial and harmonic-analytic methods for integer tilings"
+    authors: ["Izabella Łaba", "Itay Londner"]
+    id: "https://arxiv.org/abs/2106.14042"
     relationship: "background"
-    license: "CC-BY-4.0"
-
-related_formalizations: []
-
+    author_endorsement: "not-contacted"
+classification:
+  arxiv: ["math.CA", "math.CO"]
 status:
-  scope: >-
-    Challenge.lean exposes seven Mathlib-only headline structural, spectral-avoidance,
-    and Regime-3 Positivstellensatz theorems from Fuglede.Zp2q2r. The full repository
-    (12 modules, 4,094 lines, 208 theorems/lemmas) additionally formalizes all 12
-    continuous-cone Positivstellensatz certificate suites across Order 1, Order 2, and
-    Order 3 in Fuglede.Zp2q2r.MainAssembly.zp2q2r_master_verified.
+  scope: "Full stated cyclic equivalence for arbitrary pairwise distinct primes, including 2 in any position."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  main_results:
+    - declaration: "FugledeP2Q2R.fuglede_p2q2r"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
 automation:
   methods:
-    - method: "autonomous"
-      models: ["Gemini Neon"]
-      framework: "n/a"
-      tool_setup: "Autonomous theorem proving and Lean 4 code generation"
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "cloud"
-      prompting_notes: "100% autonomously generated"
-  spend_usd: "not tracked"
-  notes: >-
-    The manuscript, SymPy verification scripts, and Lean 4 formalization were generated
-    100% autonomously by Google Gemini Neon. The submitting contributor claims zero
-    human mathematical understanding (humanUnderstanding: none) and relies on machine
-    verification by Lean's kernel.
-
+    - method: "agent"
+      models: ["OpenAI ChatGPT"]
+      framework: "OpenAI agent-assisted Lean development"
+  notes: "AI-generated mathematics and Lean formalization under human direction. No independent human mathematical verification is claimed."
 fidelity:
-  divergences: "none known"
-
+  divergences: "The proof uses its own formal reductions for the two lower moduli and proves the bounded T2 case needed here. The mathematical statement is not weakened."
 review:
-  status: "none"
-  reviewers:
-    - "none"
-  notes: >-
-    No human mathematical review performed by the submitter; verified mechanically by
-    Lean 4 kernel and standard axioms only.
-
+  status: "agent-reviewed"
+  notes: "Lean source build and axiom audit passed. No Palomar registry acceptance is claimed here."
 alignment:
-  namespace: "Fuglede.Zp2q2r.Challenge"
+  namespace: "FugledeP2Q2R"
   statements:
-    - source: "Theorem 1.2 (Absorption-Free Tiling Descent)"
-      lean: "Fuglede.Zp2q2r.Challenge.absorption_free_tiling_descent"
-      module: "Challenge"
+    - source: "Main theorem"
+      lean: "FugledeP2Q2R.fuglede_p2q2r"
+      module: "Solution"
       status: "proved"
-      note: "Exact Mathlib Finset formulation"
-    - source: "Theorem 1.2 (Direct-Sum Cardinality Lift)"
-      lean: "Fuglede.Zp2q2r.Challenge.absorption_free_card_lift"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact Mathlib Finset formulation"
-    - source: "Disjoint-Slice Oscillation Lemma"
-      lean: "Fuglede.Zp2q2r.Challenge.disjoint_slice_oscillation"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact Mathlib formulation"
-    - source: "pqr-Order Cuboid Lemma"
-      lean: "Fuglede.Zp2q2r.Challenge.pqr_order_cuboid_lemma"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact Mathlib formulation"
-    - source: "3-Line Fiber-Cap Lemma"
-      lean: "Fuglede.Zp2q2r.Challenge.fiber_cap_p_q2"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact Mathlib formulation"
-    - source: "Order 3 Pigeonhole Lemma"
-      lean: "Fuglede.Zp2q2r.Challenge.order3_pigeonhole"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact Mathlib formulation"
-    - source: "Proposition 5.1 Complete Regime-3 Dispatch"
-      lean: "Fuglede.Zp2q2r.Challenge.prop51_regime3_complete"
-      module: "Challenge"
-      status: "proved"
-      note: "Exact prime-parameter rational Positivstellensatz dispatch"
-
-acknowledgements: "Lean 4, Mathlib4, Google Gemini Neon."

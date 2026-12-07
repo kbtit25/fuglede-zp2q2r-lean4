@@ -1,13 +1,21 @@
-# Fuglede's Conjecture on $\mathbb{Z}_{P^2 Q^2 R}$ (Lean 4 Formalization)
+# Fuglede's conjecture in the cyclic group of order P²Q²R
 
-Lean 4 formalization accompanying:
+**Author and responsible maintainer:** 鼠田源五郎.
 
-- **Paper**: *Unconditional Resolution of Fuglede's Conjecture on $\mathbb{Z}_{P^2 Q^2 R}$ for All Distinct Primes and All Orderings* (`hexagon:2612.00680v1`, https://hexagonmath.org/2612.00680v1)
-- **Complete Archive (PDF + LaTeX + SymPy + Lean 4)**: https://doi.org/10.5281/zenodo.24932500
+For all distinct primes P, Q and R, a nonempty subset of the cyclic group of
+order P²Q²R is spectral if and only if it admits a unique translational tiling.
+The claim covers every ordering of the primes and all positions of 2.
 
-## Structure
+`MainStatement.lean` defines the actual Fourier and tiling predicates.
+`Challenge.lean` states the problem; its intentional placeholder is not imported
+by `Solution.lean`. The latter proves the same statement. Its only axioms are
+`propext`, `Classical.choice`, and `Quot.sound`.
 
-- `Challenge.lean`: Mathlib-only headline structural, spectral-avoidance, and Regime-3 Positivstellensatz statements.
-- `Solution.lean`: Proves every `Challenge` declaration by importing `Fuglede.Zp2q2r`.
-- `Fuglede/Zp2q2r/`: Complete 12-module formalization (4,094 lines, 208 theorems/lemmas, 0 `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
-- `comparator.json` & `formalization.yaml`: Palomar Comparator and metadata configuration.
+To build: `lake exe cache get`, then `lake build Solution`. To reproduce the
+isolated comparison on a compatible Linux host: `./verify.sh`.
+A Lean build is not the same as Palomar registry acceptance.
+
+AI systems produced the mathematical arguments and formalization under human
+direction. No independent human verification is claimed. The primary code
+retains the repository's Apache-2.0 license; the separately identified
+`FugledeAudit/` material retains its upstream MIT notice.
