@@ -14,6 +14,8 @@ Distinct Primes and All Orderings" (`Fuglede.Zp2q2r`, 12 modules, 208 theorems).
 All statements below use only standard Mathlib types.
 -/
 
+open scoped Pointwise
+
 namespace Fuglede.Zp2q2r.Challenge
 
 /-- **Theorem 1.2 (Universal k-Prime Absorption-Free Tiling Descent)**:

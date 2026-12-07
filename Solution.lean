@@ -4,6 +4,8 @@ public import Fuglede.Zp2q2r
 
 public section
 
+open scoped Pointwise
+
 namespace Fuglede.Zp2q2r.Challenge
 
 theorem absorption_free_tiling_descent {G : Type*} [AddCommGroup G] [DecidableEq G]
