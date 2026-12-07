@@ -3,7 +3,7 @@ module
 public import Fuglede.Zp2q2r.CertsOrder3_11a_1
 
 
-public section
+@[expose] public section
 
 set_option maxHeartbeats 800000
 set_option linter.unreachableTactic false

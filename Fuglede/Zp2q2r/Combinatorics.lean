@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 
-public section
+@[expose] public section
 
 open scoped Pointwise
 

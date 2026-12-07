@@ -3,7 +3,7 @@ module
 public import Fuglede.Zp2q2r.Basic
 
 
-public section
+@[expose] public section
 
 /-!
 # Order 2 ($2 \le P < R < Q$, $\mathbb{Z}_{p^2 q r^2}$) Continuous-Cone Certificates

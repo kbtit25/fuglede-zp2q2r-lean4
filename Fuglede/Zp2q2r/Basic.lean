@@ -11,7 +11,7 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 
-public section
+@[expose] public section
 
 /-!
 # $\mathbb{Z}_{P^2 Q^2 R}$ 18-Orbit Ramanujan Character Table & Delsarte–Turán Engine

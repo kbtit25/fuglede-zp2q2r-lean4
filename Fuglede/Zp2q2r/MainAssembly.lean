@@ -11,7 +11,7 @@ public import Fuglede.Zp2q2r.CertsOrder3_11b
 public import Fuglede.Zp2q2r.CertsOrder3_12
 
 
-public section
+@[expose] public section
 
 /-!
 # Master Assembly for 1D Fuglede Conjecture on $\mathbb{Z}_{P^2 Q^2 R}$

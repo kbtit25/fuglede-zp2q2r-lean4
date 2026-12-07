@@ -3,7 +3,7 @@ module
 public import Fuglede.Zp2q2r.Basic
 
 
-public section
+@[expose] public section
 
 /-! # Order 3 Checks #07 and #09 (`F2`) -/
 

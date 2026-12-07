@@ -3,7 +3,7 @@ module
 public import Fuglede.Zp2q2r.Basic
 
 
-public section
+@[expose] public section
 
 /-!
 # Order 1 ($2 \le P < Q < R$) Continuous-Cone Certificates (Sections 5, 7, 8)

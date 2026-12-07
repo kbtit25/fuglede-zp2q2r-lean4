@@ -12,5 +12,5 @@ public import Fuglede.Zp2q2r.CertsOrder3_11b
 public import Fuglede.Zp2q2r.CertsOrder3_12
 public import Fuglede.Zp2q2r.MainAssembly
 
-public section
+@[expose] public section
 
