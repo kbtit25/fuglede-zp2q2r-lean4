@@ -13,7 +13,6 @@ sources:
     relationship: "formalizes"
     note: "Version 2 revises the earlier manuscript on the same stated equivalence. This revised English manuscript gives the statement and organizing reductions for the formalization. The Lean proof supplies the missing branch closures and a direct proof of the bounded two-prime mixed-mode input for the reverse implication."
   - title: "Unconditional Resolution of Fuglede's Conjecture on Z_(P²Q²R) for All Distinct Primes and All Orderings"
-    authors: ["Hao Long"]
     id: "https://hexagonmath.org/2612.00680v1"
     type: "paper"
     relationship: "adapts"
