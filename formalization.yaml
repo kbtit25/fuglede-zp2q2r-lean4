@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "Fuglede's conjecture in the cyclic group of order P²Q²R"
-  description: "For every triple of distinct primes and every nonempty subset of the cyclic group of order P²Q²R, spectrality is equivalent to unique translational tiling. Lean proves the exact equivalence, not a surrogate certificate."
+  description: "We prove Fuglede’s conjecture for the cyclic group of order P²Q²R, where P, Q and R are pairwise distinct primes. Every nonempty subset is spectral for the finite Fourier characters if and only if it tiles the group by translations with unique representations. The theorem covers every ordering of the primes, including all positions of 2. The Lean development proves both implications using the actual Fourier and tiling definitions."
   authors: ["鼠田源五郎"]
   responsible_maintainers: ["鼠田源五郎"]
   license: "Apache-2.0"
@@ -9,14 +9,15 @@ sources:
   - title: "Fuglede's conjecture in the cyclic group of order P²Q²R, version 2 manuscript"
     authors: ["鼠田源五郎"]
     type: "manuscript"
+    id: "https://doi.org/10.5281/zenodo.24957948"
     relationship: "formalizes"
-    note: "The formal proof uses real finite cyclic subsets and shares the statement and principal reductions of the accompanying English paper."
+    note: "Version 2 revises the earlier manuscript on the same stated equivalence. This revised English manuscript gives the statement and organizing reductions for the formalization. The Lean proof supplies the missing branch closures and a direct proof of the bounded two-prime mixed-mode input for the reverse implication."
   - title: "Unconditional Resolution of Fuglede's Conjecture on Z_(P²Q²R) for All Distinct Primes and All Orderings"
     authors: ["Hao Long"]
     id: "https://hexagonmath.org/2612.00680v1"
     type: "paper"
-    relationship: "background"
-    note: "The previous public version gives context for the same mathematical statement. This repository verifies the exact headline theorem."
+    relationship: "adapts"
+    note: "This is version 1 of the work revised in the accompanying manuscript, not an unrelated proof of the same statement. It supplied the headline problem and earlier mask-polynomial and cross-geometry arguments; the Lean development reuses or adapts some of those ingredients. The executable proof of the full equivalence, including the lower-modulus inputs and the bounded reverse-direction argument, is in this repository."
   - title: "Spectral sets in Z_(p²qr) tile"
     authors: ["Gábor Somlai"]
     id: "https://arxiv.org/abs/1907.04398v3"
@@ -60,8 +61,8 @@ automation:
 fidelity:
   divergences: "The proof uses its own formal reductions for the two lower moduli and proves the bounded T2 case needed here. The mathematical statement is not weakened."
 review:
-  status: "agent-reviewed"
-  notes: "Lean source build and axiom audit passed. No Palomar registry acceptance is claimed here."
+  status: "unchecked"
+  notes: "No separate pre-submission mathematical review is claimed for this version. The reported Lean build, statement comparison, and axiom audit are mechanical checks, not a distinct editorial or mathematical review."
 alignment:
   namespace: "FugledeP2Q2R"
   statements:
