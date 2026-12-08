@@ -11,12 +11,7 @@ sources:
     type: "manuscript"
     id: "https://doi.org/10.5281/zenodo.24957948"
     relationship: "formalizes"
-    note: "Version 2 revises the earlier manuscript on the same stated equivalence. This revised English manuscript gives the statement and organizing reductions for the formalization. The Lean proof supplies the missing branch closures and a direct proof of the bounded two-prime mixed-mode input for the reverse implication."
-  - title: "Unconditional Resolution of Fuglede's Conjecture on Z_(P²Q²R) for All Distinct Primes and All Orderings"
-    id: "https://hexagonmath.org/2612.00680v1"
-    type: "paper"
-    relationship: "adapts"
-    note: "This is version 1 of the work revised in the accompanying manuscript, not an unrelated proof of the same statement. It supplied the headline problem and earlier mask-polynomial and cross-geometry arguments; the Lean development reuses or adapts some of those ingredients. The executable proof of the full equivalence, including the lower-modulus inputs and the bounded reverse-direction argument, is in this repository."
+    note: "This revised English manuscript gives the statement and organizing reductions for the formalization. The development adapts earlier mask-polynomial and cross-geometry arguments from this project. The Lean proof supplies the missing branch closures and a direct proof of the bounded two-prime mixed-mode input for the reverse implication."
   - title: "Spectral sets in Z_(p²qr) tile"
     authors: ["Gábor Somlai"]
     id: "https://arxiv.org/abs/1907.04398v3"
